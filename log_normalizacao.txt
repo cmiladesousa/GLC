@@ -1,0 +1,68 @@
+--- Gramática Inicial ---
+S -> & | A01BC
+A -> 01 | 1B1
+B -> & | B11 | BBAA | C0101
+C -> 2 | BC | C10A
+------------------------------
+
+
+=== CONVERTENDO PARA FORMA NORMAL DE CHOMSKY ===
+>> INICIANDO REMOÇÃO DE PRODUÇÕES VAZIAS (&)...
+Variáveis Anuláveis identificadas: {'B', 'S'}
+--- Após Remoção de & ---
+S -> A01BC | A01C
+A -> 01 | 11 | 1B1
+B -> 11 | AA | B11 | BAA | BBAA | C0101
+C -> 2 | BC | C | C10A
+------------------------------
+
+>> INICIANDO REMOÇÃO DE PRODUÇÕES UNITÁRIAS...
+--- Após Remoção de Unitárias ---
+S -> A01BC | A01C
+A -> 01 | 11 | 1B1
+B -> 11 | AA | B11 | BAA | BBAA | C0101
+C -> 2 | BC | C10A
+------------------------------
+
+>> INICIANDO REMOÇÃO DE SÍMBOLOS INÚTEIS...
+   -> Variáveis Vivas (Geradoras): {'B', 'S', 'A', 'C'}
+   -> Variáveis Alcançáveis a partir de S: {'B', 'S', 'A', 'C'}
+--- Após Remoção de Inúteis ---
+S -> A01BC | A01C
+B -> 11 | AA | B11 | BAA | BBAA | C0101
+A -> 01 | 11 | 1B1
+C -> 2 | BC | C10A
+------------------------------
+
+--- Chomsky: Terminais Isolados ---
+S -> AX2X1BC | AX2X1C
+B -> AA | BAA | BBAA | BX1X1 | CX2X1X2X1 | X1X1
+X1 -> 1
+X2 -> 0
+A -> X1BX1 | X1X1 | X2X1
+C -> 2 | BC | CX1X2A
+------------------------------
+
+--- Chomsky: Final ---
+S -> AX7 | AX8
+B -> AA | BX3 | BX4 | BX6 | CX5 | X1X1
+X1 -> 1
+X2 -> 0
+A -> X1X1 | X1X9 | X2X1
+C -> 2 | BC | CX10
+X3 -> X1X1
+X4 -> AA
+X5 -> X2X11
+X6 -> BX12
+X7 -> X2X13
+X8 -> X2X14
+X9 -> BX1
+X10 -> X1X15
+X11 -> X1X16
+X12 -> AA
+X13 -> X1C
+X14 -> X1X17
+X15 -> X2A
+X16 -> X2X1
+X17 -> BC
+------------------------------
